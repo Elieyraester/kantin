@@ -1,7 +1,7 @@
 const NAMA_CACHE = 'kantin-kvks-v2';
 const FAIL_CACHE = [
   './', './index.html', './css/style.css', './js/app.js',
-  './img/logo.jpg', './img/icon-192.png', './img/icon-512.png', './manifest.json'
+  './img/logo.png', './img/icon-192.png', './img/icon-512.png', './manifest.json'
 ];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(NAMA_CACHE).then((cache) => cache.addAll(FAIL_CACHE)));
