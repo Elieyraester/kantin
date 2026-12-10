@@ -10,7 +10,7 @@
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background-color: #f8f9fa; color: #212529; }
     header { background-color: #0b66c3; color: white; padding: 14px 18px; display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.2rem; }
-    header img { width: 34px; height: 34px; border-radius: 50%; background: white; padding: 2px; }
+    header img { width: 36px; height: 36px; border-radius: 50%; background: white; padding: 2px; object-fit: cover; }
     .container { padding: 18px; max-width: 600px; margin: auto; }
     .date { color: #6c757d; font-size: 0.95rem; margin-bottom: 6px; }
     h1 { font-size: 1.5rem; margin: 0 0 16px 0; }
@@ -32,7 +32,7 @@
 <body>
 
   <header>
-    <img src="icons/icon-192.png" alt="Logo" onerror="this.style.display='none'">
+    <img id="appLogo" src="icons/icon-192.png" alt="Logo Kantin KVKS">
     <span>Kantin KVKS</span>
   </header>
 
@@ -81,6 +81,27 @@
   </div>
 
   <script>
+    // Semak laluan logo secara automatik jika gagal dimuatkan
+    const calonLogo = [
+      'icons/icon-512.png',
+      'icon-192.png',
+      'icon-512.png',
+      'logo.png',
+      'icons/logo.png',
+      'images/logo.png'
+    ];
+    let indeksLogo = 0;
+    const imgLogo = document.getElementById('appLogo');
+
+    imgLogo.onerror = function () {
+      if (indeksLogo < calonLogo.length) {
+        this.src = calonLogo[indeksLogo++];
+      } else {
+        this.onerror = null;
+        this.style.display = 'none';
+      }
+    };
+
     let kategoriSemasa = 'semua';
 
     function pilihKategori(kategori, btn) {
