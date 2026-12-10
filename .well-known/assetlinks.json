@@ -1,8 +1,8 @@
 [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.elieyraester.twa",
-        "sha256_cert_fingerprints": ["84:07:D6:12:6E:E5:4B:12:FF:99:33:7A:FE:16:BF:DA:A6:9A:8F:CD:AA:5F:8A:A6:16:C5:89:C4:D2:04:4B:69"]
-      }
-    }]
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.elieyraester.kantin",
+    "sha256_cert_fingerprints": ["84:07:D6:12:6E:E5:4B:12:FF:99:33:7A:FE:16:BF:DA:A6:9A:8F:CD:AA:5F:8A:A6:16:C5:89:C4:D2:04:4B:69"]
+  }
+}]
