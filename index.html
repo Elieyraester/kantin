@@ -2,36 +2,111 @@
 <html lang="ms">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kantin KVKS</title>
-  <link rel="stylesheet" href="css/style.css">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0175c2">
-  <meta name="description" content="Menu harian Kantin Kolej Vokasional Kuala Selangor">
-  <link rel="icon" href="img/icon-192.png" type="image/png">
+  <meta name="theme-color" content="#0d6efd">
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background-color: #f8f9fa; color: #212529; }
+    header { background-color: #0b66c3; color: white; padding: 14px 18px; display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.2rem; }
+    header img { width: 34px; height: 34px; border-radius: 50%; background: white; padding: 2px; }
+    .container { padding: 18px; max-width: 600px; margin: auto; }
+    .date { color: #6c757d; font-size: 0.95rem; margin-bottom: 6px; }
+    h1 { font-size: 1.5rem; margin: 0 0 16px 0; }
+    
+    /* Gaya Ciri Baharu: Carian & Kategori */
+    .search-box { width: 100%; padding: 12px 14px; border: 1px solid #ced4da; border-radius: 10px; font-size: 1rem; margin-bottom: 12px; outline: none; }
+    .search-box:focus { border-color: #0b66c3; }
+    .filter-group { display: flex; gap: 8px; margin-bottom: 16px; }
+    .filter-btn { padding: 7px 14px; border: 1px solid #0b66c3; background: white; color: #0b66c3; border-radius: 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .filter-btn.active { background: #0b66c3; color: white; }
+
+    /* Kad Menu */
+    .menu-card { background: white; padding: 16px 18px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .menu-name { font-weight: 500; font-size: 1.05rem; }
+    .menu-price { color: #0b66c3; font-weight: 700; font-size: 1.05rem; }
+    .note { color: #6c757d; font-size: 0.85rem; margin-top: 14px; }
+  </style>
 </head>
 <body>
-  <header class="bar-atas">
-    <img src="img/logo.png" alt="Logo Kantin KVKS" width="40" height="40">
-    <h1>Kantin KVKS</h1>
-  </header>
-  <main class="kandungan">
-    <p id="tarikh" class="tarikh">Memuatkan tarikh…</p>
-    <h2>Menu hari ini</h2>
-    <ul id="senarai-menu" class="senarai-menu"></ul>
-    <p class="nota-kaki">Harga dalam Ringgit Malaysia (RM).</p>
-  </main>
-  <script src="js/app.js" defer></script>
-  
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("Service Worker berjaya didaftarkan!"))
-      .catch((error) => console.error("Service Worker gagal:", error));
-  });
-}
-</script>
 
+  <header>
+    <img src="icons/icon-192.png" alt="Logo" onerror="this.style.display='none'">
+    <span>Kantin KVKS</span>
+  </header>
+
+  <div class="container">
+    <div class="date" id="tarikh">Khamis, 10 Disember 2026</div>
+    <h1>Menu hari ini</h1>
+
+    <!-- Ciri Baharu: Kotak Carian & Butang Kategori -->
+    <input type="text" id="searchInput" class="search-box" placeholder="Cari menu (cth: Nasi, Teh)..." onkeyup="tapisMenu()">
+    
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="pilihKategori('semua', this)">Semua</button>
+      <button class="filter-btn" onclick="pilihKategori('makanan', this)">Makanan</button>
+      <button class="filter-btn" onclick="pilihKategori('minuman', this)">Minuman</button>
+    </div>
+
+    <!-- Senarai Menu -->
+    <div id="menuList">
+      <div class="menu-card" data-kategori="makanan">
+        <span class="menu-name">Nasi Lemak Biasa</span>
+        <span class="menu-price">RM3.00</span>
+      </div>
+      <div class="menu-card" data-kategori="makanan">
+        <span class="menu-name">Mi Goreng</span>
+        <span class="menu-price">RM4.00</span>
+      </div>
+      <div class="menu-card" data-kategori="makanan">
+        <span class="menu-name">Roti Canai</span>
+        <span class="menu-price">RM1.50</span>
+      </div>
+      <div class="menu-card" data-kategori="minuman">
+        <span class="menu-name">Teh Ais</span>
+        <span class="menu-price">RM2.00</span>
+      </div>
+      <div class="menu-card" data-kategori="minuman">
+        <span class="menu-name">Milo Ais</span>
+        <span class="menu-price">RM2.50</span>
+      </div>
+      <div class="menu-card" data-kategori="makanan">
+        <span class="menu-name">Spaghetti</span>
+        <span class="menu-price">RM2.00</span>
+      </div>
+    </div>
+
+    <div class="note">Harga dalam Ringgit Malaysia (RM).</div>
+  </div>
+
+  <script>
+    let kategoriSemasa = 'semua';
+
+    function pilihKategori(kategori, btn) {
+      kategoriSemasa = kategori;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      tapisMenu();
+    }
+
+    function tapisMenu() {
+      const carian = document.getElementById('searchInput').value.toLowerCase();
+      const kad = document.querySelectorAll('.menu-card');
+
+      kad.forEach(item => {
+        const nama = item.querySelector('.menu-name').textContent.toLowerCase();
+        const kategori = item.getAttribute('data-kategori');
+        const padanCarian = nama.includes(carian);
+        const padanKategori = (kategoriSemasa === 'semua' || kategori === kategoriSemasa);
+
+        item.style.display = (padanCarian && padanKategori) ? 'flex' : 'none';
+      });
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
 </body>
 </html>
